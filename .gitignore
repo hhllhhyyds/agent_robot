@@ -1,0 +1,18 @@
+# 本地运行产物（不入库）
+data/
+.pycache/
+__pycache__/
+*.pyc
+.env
+certs/
+*.pem
+*.key
+.DS_Store
+
+# 本地工具链与 Arduino 缓存（体积大，不入库）
+.toolchain/
+.arduino15/
+.arduino-user/
+.arduino15test/
+.arduino-usertest/
+.toolchain/

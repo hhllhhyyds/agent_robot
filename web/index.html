@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#070b16">
+  <title>变形金刚 · 第一阶段</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/web/style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="pill"><span id="connDot" class="dot offline"></span><span id="connText">连接中…</span></div>
+    <div class="pill" id="modeBadge">大脑：—</div>
+    <div class="pill" id="robotBadge">底盘：—</div>
+  </header>
+
+  <main id="stage">
+    <div id="face" data-expr="idle">
+      <div class="eye eye-left"><span class="pupil"></span></div>
+      <div class="eye eye-right"><span class="pupil"></span></div>
+      <div class="mouth"></div>
+      <div id="caption">…</div>
+    </div>
+    <video id="cam" playsinline muted autoplay></video>
+    <div id="camHint">摄像头未开启</div>
+    <canvas id="snap" width="640" height="480"></canvas>
+  </main>
+
+  <section id="panel">
+    <div id="replyBox" aria-live="polite">点“说话”开口，或输入文字开始。打开摄像头后，我提问时会带上我此刻看到的画面。</div>
+
+    <div class="row main-actions">
+      <button id="micBtn" class="btn primary" type="button">🎤 说话</button>
+      <button id="lookBtn" class="btn" type="button">👁 看一眼</button>
+      <button id="tourBtn" class="btn" type="button">🔄 环顾四周</button>
+      <button id="stopBtn" class="btn danger" type="button">⛔ 停</button>
+    </div>
+
+    <div class="row meta-row">
+      <button id="camBtn" class="btn small" type="button">📷 开摄像头</button>
+      <button id="wakeBtn" class="btn small" type="button" title="保持屏幕常亮（旧手机当脸时需要；需 HTTPS 或 localhost）">☀ 常亮</button>
+      <span id="viewLabel" class="hint">当前朝向：正前方</span>
+      <span id="speechHint" class="hint"></span>
+    </div>
+
+    <div id="dpad">
+      <button class="btn dpad up" type="button" data-move="forward">▲<span>前进</span></button>
+      <button class="btn dpad left" type="button" data-move="left">◀<span>左转</span></button>
+      <button class="btn dpad center" type="button" data-move="stop">■<span>停</span></button>
+      <button class="btn dpad right" type="button" data-move="right">▶<span>右转</span></button>
+      <button class="btn dpad down" type="button" data-move="backward">▼<span>后退</span></button>
+    </div>
+
+    <form id="textForm" class="row" autocomplete="off">
+      <input id="textInput" type="text" placeholder="输入想说的话…" enterkeyhint="send">
+      <button type="submit" class="btn">发送</button>
+    </form>
+  </section>
+</div>
+<script src="/web/app.js"></script>
+</body>
+</html>
